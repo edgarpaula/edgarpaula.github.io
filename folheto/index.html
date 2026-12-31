@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folhetos | São Pedro de Pracuúba</title>
+<meta name="description" content="Baixe os folhetos da Celebração Dominical da Palavra.">
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--marrom:#6b2408;--ouro:#e7a414;--rio:#0e5aa7;--texto:#2b1a12}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--texto);font:18px/1.5 "Alegreya Sans",sans-serif}
+header{text-align:center;padding:20px 16px 0}
+header img{width:min(280px,75%);height:auto}
+.rio{display:block;width:100%;height:48px}
+main{max-width:640px;margin:auto;padding:24px 16px}
+h1,h2{font-family:Alegreya,serif;color:var(--marrom);line-height:1.2}
+h1{font-size:2rem;margin:0 0 4px}
+h2{margin:28px 0 8px}
+details{border-bottom:2px solid var(--ouro)}
+summary{cursor:pointer;padding:14px 4px;font:700 1.25rem Alegreya,serif;color:var(--marrom);display:flex;justify-content:space-between;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--rio)}
+details[open] summary::after{content:"−"}
+summary:focus-visible,a:focus-visible{outline:3px solid var(--rio);outline-offset:2px}
+.item{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:4px 4px 16px}
+.item small{display:block;font-size:.95rem}
+.acoes{display:flex;gap:8px}
+a.botao{padding:8px 16px;border:2px solid var(--rio);border-radius:6px;color:var(--rio);text-decoration:none;font-weight:700}
+a.baixar{background:var(--rio);color:#fff}
+.vazio{margin:0;padding:0 4px 16px;color:#6e5a50}
+footer{background:var(--marrom);color:#fff;text-align:center;padding:20px 16px}
+footer a{color:#ffd36b}
+</style>
+</head>
+<body>
+<header><img src="img/logo.png" alt="Futura Área Missionária São Pedro de Pracuúba"></header>
+<svg class="rio" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 24Q300 0 600 24T1200 24" fill="none" stroke="#0e5aa7" stroke-width="10"/>
+<path d="M0 38Q300 14 600 38T1200 38" fill="none" stroke="#e7a414" stroke-width="4"/>
+</svg>
+<main>
+<h1>Celebração Dominical da Palavra</h1>
+<p>Toque no mês para ver os folhetos e baixar em PDF.</p>
+<h2>2027</h2>
+<div id="meses"></div>
+</main>
+<footer>Futura Área Missionária São Pedro de Pracuúba<br>Edição: Seminarista Edgar Paula · <a href="http://edgarpaula.com.br">edgarpaula.com.br</a></footer>
+<script src="folhetos.js"></script>
+<script>
+const nomes=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const caixa=document.getElementById("meses");
+nomes.forEach((nome,i)=>{
+  const mes="2027-"+String(i+1).padStart(2,"0");
+  const itens=FOLHETOS.filter(f=>f.data.startsWith(mes)).sort((a,b)=>a.data.localeCompare(b.data));
+  const d=document.createElement("details");
+  d.name="mes"; d.open=i===0;
+  d.innerHTML="<summary>"+nome+"</summary>"+(itens.length?itens.map(f=>{
+    const url="pdf/2027/"+f.data+".pdf", dia=f.data.split("-").reverse().join("/");
+    return `<div class="item"><div><b>${f.titulo}</b><small>${dia}</small></div><div class="acoes"><a class="botao" href="${url}" target="_blank">Abrir</a><a class="botao baixar" href="${url}" download="Celebracao_${f.data}.pdf">Baixar PDF</a></div></div>`;
+  }).join(""):'<p class="vazio">Folhetos ainda não publicados.</p>');
+  caixa.appendChild(d);
+});
+</script>
+</body>
+</html>
